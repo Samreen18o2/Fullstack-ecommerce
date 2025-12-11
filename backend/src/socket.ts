@@ -3,7 +3,7 @@ import { Server as IOServer } from 'socket.io';
 import jwt from 'jsonwebtoken';
 import User from './models/User';
 
-const JWT_SECRET = process.env.JWT_SECRET || 'your-super-secret-jwt-key';
+const JWT_SECRET = process.env.JWT_SECRET;
 
 type SocketUser = {
   id: string;
@@ -34,6 +34,12 @@ const getSocketCorsOrigins = (): string[] => {
 };
 
 export const initSocket = (server: http.Server) => {
+  if (!JWT_SECRET) {
+    console.error('Socket initialization failed: JWT_SECRET is not set');
+    return;
+  }
+  const jwtSecret = JWT_SECRET as string;
+
   io = new IOServer(server, {
     cors: {
       origin: getSocketCorsOrigins(),
@@ -54,7 +60,7 @@ export const initSocket = (server: http.Server) => {
         return next(new Error('Authentication token missing'));
       }
 
-      const payload = jwt.verify(token, JWT_SECRET) as { id: string };
+      const payload = jwt.verify(token, jwtSecret) as { id: string };
       if (!payload?.id) {
         return next(new Error('Invalid token payload'));
       }
