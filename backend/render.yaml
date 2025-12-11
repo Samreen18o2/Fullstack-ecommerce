@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: marketing-admin-backend
+    env: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      # Add these in Render dashboard after deployment:
+      # MONGODB_URI
+      # JWT_SECRET
+      # JWT_EXPIRE
+      # STRIPE_SECRET_KEY
+      # FRONTEND_URL
+      # ADMIN_URL
+
+
+
+
