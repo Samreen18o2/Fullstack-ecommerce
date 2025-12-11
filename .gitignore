@@ -1,0 +1,71 @@
+# =========================
+# OS / Editor
+# =========================
+.DS_Store
+Thumbs.db
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# =========================
+# Environment files
+# =========================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# =========================
+# Node / Dependencies
+# =========================
+node_modules/
+.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# =========================
+# Build / Output / Cache
+# =========================
+dist/
+build/
+.next/
+out/
+.turbo/
+.cache/
+.eslintcache
+.parcel-cache
+.swc/
+
+# =========================
+# TypeScript
+# =========================
+*.tsbuildinfo
+next-env.d.ts
+
+# =========================
+# Testing / Coverage
+# =========================
+coverage/
+
+# =========================
+# Uploaded / Generated Files
+# =========================
+/public/uploads/*
+!/public/uploads/.gitkeep
+
+# =========================
+# Framework / Platform
+# =========================
+.vercel
+
+# =========================
+# Debug / Misc
+# =========================
+*.pem
